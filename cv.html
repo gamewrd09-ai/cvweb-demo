@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aymen Goussoussty — Gestion Comptabilité &amp; Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #060d18;
+            --surface: rgba(13, 24, 42, 0.78);
+            --surface-hover: rgba(19, 35, 60, 0.9);
+            --text-main: #f8fafc;
+            --text-soft: #d1d9e6;
+            --text-muted: #8e9eb5;
+
+            /* Palette : Émeraude FinTech + Or Champagne */
+            --emerald: #10b981;
+            --emerald-bright: #34d399;
+            --emerald-deep: #059669;
+            --emerald-tint: rgba(16, 185, 129, 0.14);
+
+            --gold: #f59e0b;
+            --gold-bright: #fde68a;
+            --gold-tint: rgba(245, 158, 11, 0.14);
+
+            --border: rgba(148, 163, 184, 0.15);
+            --border-glow: rgba(52, 211, 153, 0.45);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 11px;
+            --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 60px -15px rgba(16, 185, 129, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.12) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        .serif-accent {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-style: italic;
+            background: linear-gradient(90deg, #6ee7b7, #fde68a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 13, 24, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #065f46, #10b981);
+            border: 1px solid rgba(110, 231, 183, 0.45);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+        }
+
+        .logo-text strong {
+            display: block;
+            font-size: 0.96rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #fff;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--emerald-bright);
+            font-weight: 500;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 1.7rem;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.35rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-list a:hover {
+            color: #fff;
+            border-bottom-color: var(--emerald-bright);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #03150e;
+            font-weight: 700;
+            border-color: rgba(167, 243, 208, 0.4);
+            box-shadow: 0 10px 25px -6px rgba(16, 185, 129, 0.55);
+        }
+
+        .btn-emerald:hover {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px -6px rgba(52, 211, 153, 0.7);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.06);
+            color: #f1f5f9;
+            border-color: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            max-width: 1140px;
+            margin: 1.75rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .hero-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(145deg, rgba(12, 24, 42, 0.94) 0%, rgba(6, 13, 24, 0.98) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 3.6rem 3rem;
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+        }
+
+        .hero-orb-1 {
+            position: absolute;
+            top: -140px;
+            right: -90px;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero-orb-2 {
+            position: absolute;
+            bottom: -160px;
+            left: 15%;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.38rem 0.9rem;
+            border-radius: 999px;
+            background: var(--gold-tint);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            margin-bottom: 1.25rem;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald-bright);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+        }
+
+        .hero-box h1 {
+            font-size: clamp(2.25rem, 4.3vw, 3.25rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.95rem;
+            color: #ffffff;
+        }
+
+        .hero-lead {
+            font-size: 1.15rem;
+            color: #a7f3d0;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-copy {
+            font-size: 0.99rem;
+            color: var(--text-soft);
+            max-width: 560px;
+            margin-bottom: 1.9rem;
+        }
+
+        .hero-copy strong {
+            color: #fff;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        /* Dossier Card */
+        .dossier-card {
+            background: rgba(7, 15, 28, 0.78);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            padding: 1.7rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .dossier-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dossier-head span {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--emerald-bright);
+        }
+
+        .dossier-code {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--gold-bright);
+            background: var(--gold-tint);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 0.18rem 0.55rem;
+            border-radius: 5px;
+        }
+
+        .dossier-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .dossier-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            font-size: 0.88rem;
+        }
+
+        .dossier-row small {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .dossier-row strong {
+            color: #fff;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-strip {
+            margin-top: 1.3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.55rem;
+        }
+
+        .copy-btn {
+            flex: 1;
+            background: var(--emerald-tint);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            color: #a7f3d0;
+            padding: 0.58rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: var(--emerald-bright);
+            color: #fff;
+        }
+
+        /* Metrics Bar */
+        .metrics-section {
+            max-width: 1140px;
+            margin: 1.25rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.3rem 1.45rem;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+        }
+
+        .metric-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 1.4rem;
+            right: 1.4rem;
+            height: 2px;
+            background: linear-gradient(90deg, var(--emerald-bright), var(--gold-bright), transparent);
+            border-radius: 999px;
+        }
+
+        .metric-val {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .metric-lbl {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.28rem;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 3.75rem 1.5rem 2rem;
+        }
+
+        .section-block {
+            margin-bottom: 4.25rem;
+        }
+
+        .sec-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1.85rem;
+        }
+
+        .sec-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--emerald-bright);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .sec-header h2 {
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .sec-header p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            max-width: 620px;
+            margin-top: 0.25rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: inline-flex;
+            background: rgba(13, 24, 42, 0.9);
+            border: 1px solid var(--border);
+            padding: 0.28rem;
+            border-radius: 11px;
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--emerald);
+            color: #03150e;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+
+        /* About Layout */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.35rem;
+        }
+
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-glow);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.85rem;
+        }
+
+        .card p {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .card p + p {
+            margin-top: 0.85rem;
+        }
+
+        .card strong {
+            color: var(--gold-bright);
+        }
+
+        .pillar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .pillar-item {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .pillar-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--emerald-tint);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--emerald-bright);
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .pillar-item strong {
+            display: block;
+            font-size: 0.92rem;
+            color: #fff;
+        }
+
+        .pillar-item span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Experience Cards */
+        .timeline-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .exp-item {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--emerald-bright);
+            border-radius: var(--radius-lg);
+            padding: 1.7rem 1.85rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+
+        .exp-item:hover {
+            transform: translateY(-2px);
+            background: var(--surface-hover);
+            border-color: var(--border-glow);
+        }
+
+        .exp-item.hidden-item {
+            display: none;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .exp-title {
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .exp-company {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            margin-top: 0.15rem;
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-soft);
+        }
+
+        .pill-emerald {
+            background: var(--emerald-tint);
+            border-color: rgba(52, 211, 153, 0.32);
+            color: #a7f3d0;
+        }
+
+        .exp-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .exp-points li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.94rem;
+            color: var(--text-soft);
+        }
+
+        .exp-points li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--emerald-bright);
+            font-weight: 700;
+        }
+
+        /* Education Grid */
+        .edu-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .edu-box {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s ease;
+        }
+
+        .edu-box:hover {
+            border-color: var(--border-glow);
+        }
+
+        .edu-year {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            background: var(--gold-tint);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 0.28rem 0.72rem;
+            border-radius: 7px;
+            margin-bottom: 0.9rem;
+            width: fit-content;
+        }
+
+        .edu-box h3 {
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.15rem;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .chip {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a7f3d0;
+            background: var(--emerald-tint);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            padding: 0.26rem 0.68rem;
+            border-radius: 6px;
+        }
+
+        /* Skills Grid */
+        .skills-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .skill-panel {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.25s ease;
+        }
+
+        .skill-panel:hover {
+            border-color: var(--border-glow);
+        }
+
+        .skill-panel h3 {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.95rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-panel ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        .skill-panel li::before {
+            content: "✓ ";
+            color: var(--emerald-bright);
+            font-weight: 700;
+        }
+
+        /* Contact CTA */
+        .contact-panel {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(10, 19, 34, 0.95) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #fff;
+            border-radius: var(--radius-xl);
+            padding: 2.6rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+        }
+
+        .contact-panel h2 {
+            font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            margin-bottom: 0.55rem;
+        }
+
+        .contact-panel p {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .contact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .contact-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .contact-link:hover {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--emerald-bright);
+            transform: translateX(4px);
+        }
+
+        .contact-link small {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--gold-bright);
+        }
+
+        .contact-link strong {
+            font-size: 0.94rem;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* Toast feedback */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #0a1426;
+            border: 1px solid var(--emerald-bright);
+            color: #fff;
+            padding: 0.75rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-card);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 300;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1.6rem 1.5rem 3rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 960px) {
+            .hero-content,
+            .about-layout,
+            .edu-cards,
+            .skills-columns,
+            .contact-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-list {
+                display: none;
+            }
+
+            .hero-box {
+                padding: 2.3rem 1.65rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .site-header,
+            .hero-cta-row,
+            .copy-strip,
+            .filter-tabs,
+            .toast,
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #0f172a !important;
+            }
+
+            .hero-box,
+            .contact-panel,
+            .card,
+            .exp-item,
+            .edu-box,
+            .skill-panel,
+            .metric-card,
+            .dossier-card {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .hero-box h1,
+            .sec-header h2,
+            .card h3,
+            .exp-title,
+            .edu-box h3,
+            .metric-val,
+            .contact-panel h2,
+            .dossier-row strong,
+            .contact-link {
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-wrap">
+            <a href="#" class="logo">
+                <span class="logo-mark">AG</span>
+                <span class="logo-text">
+                    <strong>Aymen Goussoussty</strong>
+                    <span>Gestion • Comptabilité &amp; Finance</span>
+                </span>
+            </a>
+
+            <nav aria-label="Navigation">
+                <ul class="nav-list">
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#parcours">Expériences</a></li>
+                    <li><a href="#formation">Formation</a></li>
+                    <li><a href="#competences">Compétences</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions no-print">
+                <button type="button" onclick="window.print()" class="btn btn-glass">PDF</button>
+                <a href="#contact" class="btn btn-emerald">Me contacter</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-box">
+            <div class="hero-orb-1"></div>
+            <div class="hero-orb-2"></div>
+
+            <div class="hero-content">
+                <div>
+                    <div class="kicker">
+                        <span class="pulse-dot"></span>
+                        <span>Disponible pour stage &amp; opportunités • Comptabilité &amp; Gestion</span>
+                    </div>
+
+                    <h1>Aymen Goussoussty</h1>
+                    <p class="hero-lead">
+                        Gestion des Entreprises — <span class="serif-accent">Option Comptabilité &amp; Finance</span>
+                    </p>
+                    <p class="hero-copy">
+                        Parcours structuré alliant rigueur comptable, suivi administratif et expériences concrètes sur le terrain : stage en complexe <strong>SONARGES</strong>, projet solaire <strong>INOJEN (site Groupe OCP à Benguerir)</strong> et environnement haute cadence chez <strong>McDonald's</strong>.
+                    </p>
+
+                    <div class="hero-cta-row no-print">
+                        <a href="#parcours" class="btn btn-emerald">Voir mes expériences</a>
+                        <a href="https://wa.me/212619617773" target="_blank" rel="noopener noreferrer" class="btn btn-glass">WhatsApp Direct</a>
+                    </div>
+                </div>
+
+                <aside class="dossier-card" aria-label="Coordonnées et repères">
+                    <div class="dossier-head">
+                        <span>Dossier Candidat</span>
+                        <span class="dossier-code">FINANCE • 2026</span>
+                    </div>
+
+                    <div class="dossier-rows">
+                        <div class="dossier-row">
+                            <small>Cursus actuel</small>
+                            <strong>Gestion Compta &amp; Finance (2025–2027)</strong>
+                        </div>
+                        <div class="dossier-row">
+                            <small>Diplôme obtenu</small>
+                            <strong>Baccalauréat Comptabilité (2022–2023)</strong>
+                        </div>
+                        <div class="dossier-row">
+                            <small>Téléphone</small>
+                            <strong>06 19 61 77 73</strong>
+                        </div>
+                        <div class="dossier-row">
+                            <small>E-mail</small>
+                            <strong>aymengoussoussty@gmail.com</strong>
+                        </div>
+                    </div>
+
+                    <div class="copy-strip no-print">
+                        <button type="button" class="copy-btn" onclick="copyText('aymengoussoussty@gmail.com', 'E-mail copié')">
+                            Copier l'e-mail
+                        </button>
+                        <button type="button" class="copy-btn" onclick="copyText('0619617773', 'Numéro copié')">
+                            Copier le tél.
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="metrics-section" aria-label="Indicateurs clés">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-val">2025 – 2027</div>
+                <div class="metric-lbl">Gestion des Entreprises (Compta &amp; Finance)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">2022 – 2023</div>
+                <div class="metric-lbl">Baccalauréat en Comptabilité</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">3 Références</div>
+                <div class="metric-lbl">SONARGES • INOJEN / OCP • McDonald's</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">Fiabilité</div>
+                <div class="metric-lbl">Rigueur chiffrée &amp; discipline terrain</div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="profil" class="section-block">
+            <div class="sec-header">
+                <div>
+                    <span class="sec-eyebrow">01 / Valeur Ajoutée</span>
+                    <h2>Ce que j'apporte concrètement à votre entreprise</h2>
+                    <p>Allier la maîtrise des bases comptables à une vraie expérience de terrain exigeante.</p>
+                </div>
+            </div>
+
+            <div class="about-layout">
+                <div class="card">
+                    <h3>Positionnement</h3>
+                    <p>
+                        Titulaire d'un <strong>Baccalauréat en Comptabilité (2022–2023)</strong> et actuellement en <strong>Gestion des Entreprises — Option Comptabilité et Finance (2025–2027)</strong>, j'aide les organisations à fiabiliser leur suivi administratif, leurs opérations de caisse et la tenue de leurs dossiers.
+                    </p>
+                    <p>
+                        Mes passages au sein d'un <strong>complexe SONARGES</strong> (stage d'1 mois), sur le projet de <strong>panneaux solaires INOJEN sur le site du Groupe OCP à Benguerir</strong> ainsi que chez <strong>McDonald's</strong> démontrent ma capacité à m'intégrer rapidement, respecter les procédures et travailler avec précision.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Engagements professionnels</h3>
+                    <ul class="pillar-list">
+                        <li class="pillar-item">
+                            <span class="pillar-icon">01</span>
+                            <div>
+                                <strong>Rigueur &amp; exactitude</strong>
+                                <span>Vérification attentive des pièces, des encaissements et des données.</span>
+                            </div>
+                        </li>
+                        <li class="pillar-item">
+                            <span class="pillar-icon">02</span>
+                            <div>
+                                <strong>Organisation méthodique</strong>
+                                <span>Classement structuré et suivi régulier des opérations courantes.</span>
+                            </div>
+                        </li>
+                        <li class="pillar-item">
+                            <span class="pillar-icon">03</span>
+                            <div>
+                                <strong>Fiabilité sous pression</strong>
+                                <span>Sang-froid, ponctualité et respect strict des règles internes.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="parcours" class="section-block">
+            <div class="sec-header">
+                <div>
+                    <span class="sec-eyebrow">02 / Preuves Terrain</span>
+                    <h2>Stages &amp; expériences professionnelles</h2>
+                    <p>Des environnements structurés qui confirment mon sérieux opérationnel.</p>
+                </div>
+
+                <div class="filter-tabs no-print" role="tablist" aria-label="Filtrer les expériences">
+                    <button type="button" class="tab-btn active" data-filter="all">Tout (3)</button>
+                    <button type="button" class="tab-btn" data-filter="stage">Stage</button>
+                    <button type="button" class="tab-btn" data-filter="terrain">Terrain &amp; Service</button>
+                </div>
+            </div>
+
+            <div class="timeline-stack">
+                <article class="exp-item" data-category="stage">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-title">Stage en Complexe — Gestion &amp; Organisation</h3>
+                            <div class="exp-company">SONARGES</div>
+                        </div>
+                        <div class="pill-group">
+                            <span class="pill pill-emerald">Stage — 1 mois</span>
+                            <span class="pill">Complexe</span>
+                        </div>
+                    </div>
+                    <ul class="exp-points">
+                        <li>Immersion dans la gestion administrative et opérationnelle d'un complexe géré par SONARGES.</li>
+                        <li>Appui au classement documentaire, au suivi quotidien et à la coordination des activités du site.</li>
+                        <li>Compréhension concrète des enjeux d'exploitation, de planification et de contrôle interne.</li>
+                    </ul>
+                </article>
+
+                <article class="exp-item" data-category="terrain">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-title">Projet Panneaux Solaires — Site Groupe OCP</h3>
+                            <div class="exp-company">INOJEN • Benguerir</div>
+                        </div>
+                        <div class="pill-group">
+                            <span class="pill pill-emerald">Énergie solaire</span>
+                            <span class="pill">Groupe OCP — Benguerir</span>
+                        </div>
+                    </div>
+                    <ul class="exp-points">
+                        <li>Participation à un projet de panneaux solaires mené avec INOJEN sur le site du Groupe OCP à Benguerir.</li>
+                        <li>Application stricte des standards de sécurité, de discipline et d'organisation sur site industriel.</li>
+                        <li>Vision terrain des opérations logistiques et des exigences d'un projet énergétique d'envergure.</li>
+                    </ul>
+                </article>
+
+                <article class="exp-item" data-category="terrain">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-title">Équipier — Caisse, Service &amp; Opérations</h3>
+                            <div class="exp-company">McDonald's</div>
+                        </div>
+                        <div class="pill-group">
+                            <span class="pill pill-emerald">Haute cadence</span>
+                            <span class="pill">Caisse &amp; Procédures</span>
+                        </div>
+                    </div>
+                    <ul class="exp-points">
+                        <li>Gestion fiable des encaissements et du service client avec rapidité et précision.</li>
+                        <li>Respect rigoureux des procédures internes, des normes qualité et des délais d'exécution.</li>
+                        <li>Travail d'équipe efficace lors des pics d'activité.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="formation" class="section-block">
+            <div class="sec-header">
+                <div>
+                    <span class="sec-eyebrow">03 / Formation</span>
+                    <h2>Parcours académique</h2>
+                    <p>Une spécialisation continue en comptabilité, finance et gestion.</p>
+                </div>
+            </div>
+
+            <div class="edu-cards">
+                <article class="edu-box">
+                    <div>
+                        <span class="edu-year">2025 – 2027</span>
+                        <h3>Diplôme en Gestion des Entreprises — Option Comptabilité et Finance</h3>
+                        <p>Formation approfondie en comptabilité d'entreprise, finance, contrôle de gestion et organisation administrative.</p>
+                    </div>
+                    <div class="chip-row">
+                        <span class="chip">Comptabilité</span>
+                        <span class="chip">Finance</span>
+                        <span class="chip">Gestion d'entreprise</span>
+                    </div>
+                </article>
+
+                <article class="edu-box">
+                    <div>
+                        <span class="edu-year">2022 – 2023</span>
+                        <h3>Baccalauréat en Comptabilité</h3>
+                        <p>Acquisition des fondamentaux de la comptabilité générale, de l'économie et du fonctionnement des entreprises.</p>
+                    </div>
+                    <div class="chip-row">
+                        <span class="chip">Bases comptables</span>
+                        <span class="chip">Méthode</span>
+                        <span class="chip">Rigueur chiffrée</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="competences" class="section-block">
+            <div class="sec-header">
+                <div>
+                    <span class="sec-eyebrow">04 / Compétences</span>
+                    <h2>Domaines d'intervention</h2>
+                    <p>Des compétences opérationnelles mobilisables dès le premier jour.</p>
+                </div>
+            </div>
+
+            <div class="skills-columns">
+                <div class="skill-panel">
+                    <h3>Comptabilité &amp; Finance</h3>
+                    <ul>
+                        <li>Tenue des bases comptables et vérification de pièces</li>
+                        <li>Suivi de caisse et contrôle des encaissements</li>
+                        <li>Sensibilisation à l'analyse financière et budgétaire</li>
+                        <li>Classement et archivage administratif rigoureux</li>
+                    </ul>
+                </div>
+
+                <div class="skill-panel">
+                    <h3>Outils &amp; Bureautique</h3>
+                    <ul>
+                        <li>Tableurs pour tableaux de suivi et calculs</li>
+                        <li>Rédaction de comptes rendus et documents clairs</li>
+                        <li>Préparation de supports de présentation</li>
+                        <li>Gestion fluide des échanges professionnels</li>
+                    </ul>
+                </div>
+
+                <div class="skill-panel">
+                    <h3>Posture Professionnelle</h3>
+                    <ul>
+                        <li>Rigueur, ponctualité et discrétion professionnelle</li>
+                        <li>Gestion du stress et réactivité sur le terrain</li>
+                        <li>Respect strict des procédures et de la sécurité</li>
+                        <li>Esprit d'équipe et sens du service client</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-block">
+            <div class="contact-panel">
+                <div>
+                    <span class="sec-eyebrow">05 / Contact Direct</span>
+                    <h2>Prêt à collaborer avec votre équipe</h2>
+                    <p>
+                        Contactez-moi directement par e-mail, téléphone ou WhatsApp pour un stage, une mission ou un entretien.
+                    </p>
+                </div>
+
+                <div class="contact-stack">
+                    <a href="mailto:aymengoussoussty@gmail.com" class="contact-link">
+                        <div>
+                            <small>E-mail</small>
+                            <strong>aymengoussoussty@gmail.com</strong>
+                        </div>
+                        <span>→</span>
+                    </a>
+
+                    <a href="tel:+212619617773" class="contact-link">
+                        <div>
+                            <small>Téléphone &amp; WhatsApp</small>
+                            <strong>06 19 61 77 73</strong>
+                        </div>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div><strong>Aymen Goussoussty</strong> — Gestion des Entreprises (Comptabilité &amp; Finance)</div>
+        <div>aymengoussoussty@gmail.com • 06 19 61 77 73</div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const expItems = document.querySelectorAll('.exp-item');
+
+        tabButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                expItems.forEach((item) => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2400);
+        }
+
+        function fallbackCopy(value) {
+            const input = document.createElement('textarea');
+            input.value = value;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(input);
+        }
+
+        function copyText(value, message) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(value)
+                    .then(() => showToast(message + ' : ' + value))
+                    .catch(() => {
+                        fallbackCopy(value);
+                        showToast(message + ' : ' + value);
+                    });
+            } else {
+                fallbackCopy(value);
+                showToast(message + ' : ' + value);
+            }
+        }
+    </script>
+</body>
+</html>
